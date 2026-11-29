@@ -55,23 +55,51 @@ footer{padding:26px 0 40px;color:var(--mu);font-size:12px;text-align:center}
 select{width:100%;padding:10px 12px;border:1px solid var(--ln);border-radius:10px;background:var(--bg);color:var(--tx);font:inherit}
 .m input[type=number]{width:56px;text-align:center;padding:6px}
 #about p{margin:0 0 10px}
+body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(600px 320px at 85% -5%,rgba(0,87,184,.2),transparent),radial-gradient(500px 300px at 0% 35%,rgba(255,209,0,.14),transparent)}
+header{background-size:76px 100%;animation:mv 5s linear infinite}@keyframes mv{to{background-position:76px 0}}
+nav{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 85%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--ln)}
+h1 span{background:linear-gradient(90deg,var(--bl),#00a8e8);-webkit-background-clip:text;background-clip:text;color:transparent}
+.next{background:linear-gradient(135deg,#0a2147,#0057b8);color:#fff;box-shadow:0 20px 50px rgba(0,87,184,.3);animation:fl 5s ease-in-out infinite}@keyframes fl{50%{transform:translateY(-8px)}}
+.btn{transition:transform .15s,box-shadow .15s}.btn:hover{transform:translateY(-2px);box-shadow:0 8px 18px rgba(0,87,184,.3)}
+.card{transition:transform .25s,box-shadow .25s}.card:hover{transform:translateY(-3px);box-shadow:0 12px 30px rgba(0,87,184,.15)}
+tbody tr{transition:background .2s}tbody tr:hover td{background:var(--hi)}
+.rv{opacity:0;transform:translateY(26px);transition:opacity .7s,transform .7s}.rv.in{opacity:1;transform:none}
+.pos{margin:18px 0 8px;font-weight:900;color:var(--bl)}
+.sq{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px}
+.pc{position:relative;overflow:hidden;background:var(--sf);border:1px solid var(--ln);border-radius:14px;padding:16px 14px;transition:transform .25s,box-shadow .25s}
+.pc:hover{transform:translateY(-4px);box-shadow:0 12px 26px rgba(0,87,184,.18)}
+.pc .no{position:absolute;inset-inline-end:8px;top:-8px;font-size:52px;font-weight:900;color:var(--hi);line-height:1.2}
+.pc b{position:relative;display:block}.pc .note{position:relative}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}}
 @media(max-width:760px){.hero,.cols{grid-template-columns:1fr}}
+.bg{display:inline-grid;place-items:center;width:28px;height:28px;border-radius:50%;color:#fff;font-size:9px;font-weight:900;object-fit:contain;flex:none}
+img.bg{background:#fff;padding:2px}
+.tm{display:flex;align-items:center;gap:8px}.tm.a{flex-direction:row-reverse;text-align:end}
+.mt{padding:12px 14px;margin-bottom:10px}
+.mr{display:flex;direction:ltr;align-items:center;justify-content:space-between;gap:8px;cursor:pointer;font-size:14px}
+.mr .tm{flex:1;min-width:0}.mid{min-width:92px;text-align:center;font-size:12px;color:var(--mu)}.mid.sc{font-size:22px;font-weight:900;color:var(--tx)}
+.pn{margin-top:12px;border-top:1px solid var(--ln);padding-top:10px}
+.blk{margin-top:16px}.blk>b{display:block;margin-bottom:6px}
+.sr{display:grid;grid-template-columns:56px 1fr 56px;text-align:center;direction:ltr;font-size:13px;margin-bottom:8px;row-gap:3px}
+.bar{grid-column:1/4;height:6px;background:var(--yl);border-radius:3px;overflow:hidden}.bar i{display:block;height:100%;background:var(--bl)}
+td input{width:54px;padding:4px;text-align:center}
+.nx{font-weight:700;margin-bottom:12px}
 </style>
 </head>
 <body>
 <header></header>
 <div class="wrap">
-<nav><b>Seagulls Fans 🐦</b><a href="#table">جدول</a><a href="#matches">بازی‌ها</a><a href="#news">اخبار جامعه</a><a href="#predict">پیش‌بینی</a><a href="#events">تماشای دسته‌جمعی</a><a href="#join">عضویت</a></nav>
+<nav><b>Seagulls Fans 🐦</b><a href="#table">جدول</a><a href="#season">بازی‌های فصل</a><a href="#squad">بازیکنان</a><a href="#predict">پیش‌بینی</a><a href="#news">اخبار</a><a href="#join">عضویت</a></nav>
 
 <div class="hero">
   <div>
-    <h1>همه‌ی مرغ‌های دریایی، یک‌جا.</h1>
-    <p>جامعه‌ی هواداران فارسی‌زبان برایتون اند هوو آلبیون. جدول، نتایج، بازی‌های پیش‌رو و اخبار جمع ما، همه در یک صفحه.</p>
-    <a class="btn" href="#join">عضو جامعه شو</a><a class="btn ghost" href="#table">جدول لیگ</a>
+    <h1>همه‌ی <span>مرغ‌های دریایی</span>، یک‌جا.</h1>
+    <p>جامعه‌ی هواداران فارسی‌زبان برایتون اند هوو آلبیون. جدول، بازی‌های فصل با آمار کامل، پیش‌بینی و امتیازدهی بازیکنان، همه در یک صفحه.</p>
+    <a class="btn" href="#join">عضو جامعه شو</a><a class="btn ghost" href="#season">بازی‌های فصل</a>
   </div>
   <div class="next" aria-live="polite">
-    <small>بازی بعدی · خانگی</small>
-    <div class="vs">برایتون - نیوکاسل</div>
+    <small>بازی بعدی</small>
+    <div class="vs" id="vs">—</div>
     <small id="when"></small>
     <div class="cd" id="cd"></div>
   </div>
@@ -79,25 +107,27 @@ select{width:100%;padding:10px 12px;border:1px solid var(--ln);border-radius:10p
 
 <section id="table">
   <h2>جدول لیگ برتر</h2>
-  <div class="card scroll"><table><thead><tr><th>#</th><th>تیم</th><th>برد</th><th>مساوی</th><th>باخت</th><th>امتیاز</th></tr></thead><tbody id="tb"></tbody></table></div>
-  <p class="note">داده‌ها یک عکس لحظه‌ای هستن (۲۸ نوامبر ۲۰۲۶) و خودکار به‌روز نمی‌شن.</p>
+  <div class="card scroll"><table><thead><tr><th>#</th><th>تیم</th><th>برد</th><th>مساوی</th><th>باخت</th><th>تفاضل</th><th>امتیاز</th></tr></thead><tbody id="tb"></tbody></table>
+  <div id="tbadm" hidden style="margin-top:12px"><button class="btn" id="tbsave" type="button">ذخیره‌ی جدول</button> <span class="note">عددها رو مستقیم توی جدول عوض کن؛ امتیاز و رتبه خودکار حساب می‌شه.</span></div></div>
 </section>
 
-<section id="matches" class="cols">
-  <div><h2>نتایج اخیر</h2><div class="card" id="res"></div></div>
-  <div><h2>بازی‌های پیش‌رو</h2><div class="card" id="fx"></div></div>
+<section id="season">
+  <h2>بازی‌های فصل</h2>
+  <div class="card nx" id="nx"></div>
+  <div id="ml"></div>
+  <p class="note">روی هر بازی بزن تا آمار، پیش‌بینی و امتیازدهی بازیکنان رو ببینی. ساعت‌ها به وقت دستگاه خودته.</p>
 </section>
+
+<section id="squad"><h2>بازیکنان تیم</h2><div id="sq"><div class="card"><span class="note">لیست بازیکنان هنوز ثبت نشده.</span></div></div></section>
+
+<section id="predict"><h2>جدول پیش‌بینی‌کننده‌ها</h2><div class="card"><p class="note">پیش‌بینی هر بازی رو از لیست «بازی‌های فصل» ثبت کن و تا قبل از شروع بازی می‌تونی عوضش کنی. نتیجه‌ی دقیق ۳ امتیاز، برد/مساوی/باخت درست ۱ امتیاز.</p><div id="lb"><span class="note">هنوز نتیجه‌ای ثبت نشده.</span></div></div></section>
 
 <section id="news">
   <h2>اخبار جامعه</h2>
   <div class="card" id="newsList"><span class="note">هنوز خبری ثبت نشده.</span></div>
 </section>
 
-<section id="calendar"><h2>تقویم بازی‌ها</h2><div class="card" id="cal"></div><p class="note">ساعت‌ها به وقت دستگاه خودت نمایش داده می‌شن.</p></section>
-
-<section id="predict"><h2>پیش‌بینی بازی‌ها</h2>
-<div class="cols"><div class="card" id="pr"><span class="note">برای ثبت پیش‌بینی باید عضو جامعه باشی.</span></div>
-<div class="card"><b>جدول پیش‌بینی‌کننده‌ها</b><p class="note">نتیجه‌ی دقیق ۳ امتیاز، برد/مساوی/باخت درست ۱ امتیاز. پیش‌بینی تا شروع بازی قابل ثبته.</p><div id="lb"><span class="note">هنوز نتیجه‌ای ثبت نشده.</span></div></div></div></section>
+<section id="squad"><h2>بازیکنان تیم</h2><div id="sq"><div class="card"><span class="note">لیست بازیکنان هنوز ثبت نشده.</span></div></div></section>
 
 <section id="poll"><h2>نظرسنجی هواداران</h2><div class="card" id="pl"><span class="note">فعلاً نظرسنجی فعالی نیست.</span></div></section>
 
@@ -132,16 +162,13 @@ select{width:100%;padding:10px 12px;border:1px solid var(--ln);border-radius:10p
 
 <section id="admin" class="card" hidden>
   <h2>پنل مدیر</h2>
-  <p class="note">فقط تو این بخش رو می‌بینی. خبر منتشر کن و اعضا رو مدیریت کن (دکمه‌ی حذف کنار هر عضو).</p>
-  <div class="form">
-    <input id="nt" maxlength="80" placeholder="عنوان خبر">
-    <textarea id="nb" rows="3" maxlength="400" placeholder="متن خبر یا اطلاعیه"></textarea>
-    <button class="btn" id="nbtn" type="button">انتشار خبر</button></div>
-  <div class="form" style="margin-top:18px"><b>ثبت نتیجه‌ی نهایی بازی</b><select id="rk"></select><div style="display:flex;gap:8px"><input id="rh" type="number" min="0" placeholder="گل میزبان"><input id="ra" type="number" min="0" placeholder="گل میهمان"></div><button class="btn" id="rbtn" type="button">ثبت نتیجه</button></div>
+  <p class="note">فقط تو این بخش رو می‌بینی. جدول رو مستقیم داخل خودش، و آمار و نتیجه‌ی هر بازی رو با باز کردن همون بازی ویرایش کن.</p>
+  <div class="form"><b>خبر</b><input id="nt" maxlength="80" placeholder="عنوان خبر"><textarea id="nb" rows="3" maxlength="400" placeholder="متن خبر"></textarea><button class="btn" id="nbtn" type="button">انتشار خبر</button></div>
+  <div class="form" style="margin-top:18px"><b>افزودن بازی به فصل</b><input id="ndt" type="datetime-local"><select id="nop"></select><select id="nho"><option value="1">خانگی</option><option value="0">بیرون</option></select><button class="btn" id="nadd" type="button">افزودن بازی</button></div>
+  <div class="form" style="margin-top:18px"><b>لوگوی تیم‌ها</b><select id="lgsel"></select><input id="lgfile" type="file" accept="image/*"><button class="btn" id="lgsave" type="button">ذخیره‌ی لوگو</button><span class="note">تصویر لوگو رو خودت تهیه کن؛ کوچک‌شده ذخیره می‌شه. تا وقتی نذاری، یه دایره‌ی رنگی با کد تیم نشون داده می‌شه.</span></div>
+  <div class="form" style="margin-top:18px"><b>لیست بازیکنان</b><span class="note">هر خط: شماره,نام,پست (GK دروازه‌بان، DF مدافع، MF هافبک، FW مهاجم)</span><textarea id="sq_t" rows="10" dir="ltr"></textarea><button class="btn" id="sqbtn" type="button">ذخیره‌ی بازیکنان</button></div>
   <div class="form" style="margin-top:18px"><b>نظرسنجی جدید</b><input id="pq" maxlength="80" placeholder="سوال"><input id="po" maxlength="120" placeholder="گزینه‌ها، با ویرگول جدا کن"><button class="btn" id="pbtn" type="button">شروع نظرسنجی</button></div>
   <div class="form" style="margin-top:18px"><b>رویداد تماشای دسته‌جمعی</b><input id="et" maxlength="60" placeholder="عنوان"><input id="ei" maxlength="120" placeholder="زمان و مکان"><button class="btn" id="ebtn" type="button">ثبت رویداد</button></div>
-  <div class="form" style="margin-top:18px"><b>ویرایش جدول و نتایج</b><span class="note">جدول: هر خط یک تیم به شکل کد,برد,مساوی,باخت (مثلاً BRI,7,1,3). ترتیب خطها همون رتبه‌هاس.</span><textarea id="st" rows="8" dir="ltr"></textarea><span class="note">نتایج: کد حریف,خانگی(1) یا بیرون(0),گل برایتون,گل حریف (مثلاً NEW,1,2,0)</span><textarea id="sr" rows="5" dir="ltr"></textarea><button class="btn" id="sbtn" type="button">ذخیره‌ی جدول و نتایج</button>
-  </div>
 </section>
 
 <footer>سایت غیررسمی Seagulls Fans، وابسته به باشگاه برایتون اند هوو آلبیون نیست.</footer>
@@ -165,7 +192,7 @@ const mkQuery=(path,c=[])=>({
   onSnapshot:(next,err)=>onSnapshot(query(collection(fs,path),...c),s=>next({docs:s.docs.map(snapDoc)}),err)});
 const mkDoc=p=>({
   get:async()=>snapDoc(await getDoc(doc(fs,p))),
-  set:d=>setDoc(doc(fs,p),d),
+  set:(d,m)=>setDoc(doc(fs,p),d,m?{merge:true}:undefined),
   delete:()=>deleteDoc(doc(fs,p)),
   onSnapshot:(next,err)=>onSnapshot(doc(fs,p),s=>next(snapDoc(s)),err)});
 const db={collection:p=>mkQuery(p),doc:p=>mkDoc(p)};
@@ -186,38 +213,120 @@ $("outbtn").onclick=()=>signOut(auth);
 </script>
 <script type="module">
 const FA={ARS:"آرسنال",BRI:"برایتون",MCI:"من‌سیتی",LFC:"لیورپول",BRE:"برنتفورد",LEE:"لیدز",BOU:"بورنموث",CFC:"چلسی",EVE:"اورتون",TOT:"تاتنهام",AVL:"استون‌ویلا",HUL:"هال‌سیتی",NEW:"نیوکاسل",NFO:"ناتینگهام",IPS:"ایپسویچ",COV:"کاونتری",FUL:"فولام",SUN:"ساندرلند",MUN:"من‌یونایتد",CRY:"کریستال‌پالاس"};
-let ST=[["ARS",9,1,1],["BRI",7,1,3],["MCI",7,1,3],["LFC",6,3,2],["BRE",5,5,2],["LEE",5,5,2],["BOU",5,3,3],["CFC",5,1,6],["EVE",4,4,3],["TOT",4,3,4],["AVL",3,6,3],["HUL",3,5,3],["NEW",3,4,4],["NFO",3,3,6],["IPS",3,3,6],["COV",4,0,8],["FUL",2,5,4],["SUN",2,3,6],["MUN",1,5,6],["CRY",2,1,8]];
-// [opp, home?, goalsBRI, goalsOpp]
-let RES=[["CRY",1,5,0],["LFC",0,0,2],["MCI",0,1,0],["BRE",1,2,0],["HUL",0,0,2]];
-const FX=[["NEW",1,"2026-11-29T14:05:00Z"],["BOU",0,"2026-12-02T20:15:00Z"],["NFO",0,"2026-12-05T17:30:00Z"],["EVE",1,"2026-12-13T14:00:00Z"],["IPS",1,"2026-12-20T14:00:00Z"]];
 const $=id=>document.getElementById(id);
 function el(t,c,x){const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e}
+let DB=null,ADM=false,ME=null,SQ=[],PRED=[],LOGOS={},OPEN=null;
+let ST=[["ARS",9,1,1,0],["BRI",7,1,3,0],["MCI",7,1,3,0],["LFC",6,3,2,0],["BRE",5,5,2,0],["LEE",5,5,2,0],["BOU",5,3,3,0],["CFC",5,1,6,0],["EVE",4,4,3,0],["TOT",4,3,4,0],["AVL",3,6,3,0],["HUL",3,5,3,0],["NEW",3,4,4,0],["NFO",3,3,6,0],["IPS",3,3,6,0],["COV",4,0,8,0],["FUL",2,5,4,0],["SUN",2,3,6,0],["MUN",1,5,6,0],["CRY",2,1,8,0]];
+// [حریف، خانگی؟، زمان، گل برایتون، گل حریف]
+const SEED=[["CRY",1,"2026-10-18T14:00:00Z",5,0],["LFC",0,"2026-10-25T16:30:00Z",0,2],["MCI",0,"2026-10-31T17:30:00Z",1,0],["BRE",1,"2026-11-08T14:00:00Z",2,0],["HUL",0,"2026-11-22T15:00:00Z",0,2],["NEW",1,"2026-11-29T14:05:00Z"],["BOU",0,"2026-12-02T20:15:00Z"],["NFO",0,"2026-12-05T17:30:00Z"],["EVE",1,"2026-12-13T14:00:00Z"],["IPS",1,"2026-12-20T14:00:00Z"],["FUL",0,"2026-12-26T15:00:00Z"],["TOT",0,"2026-12-29T19:30:00Z"],["MUN",1,"2027-01-02T12:30:00Z"],["BOU",1,"2027-01-05T19:30:00Z"],["BRE",0,"2027-01-18T20:00:00Z"]];
+let M=SEED.map(a=>({k:a[2].slice(0,10),o:a[0],h:a[1],t:a[2],g:a.length>3?[a[3],a[4]]:null,s:{}}));
+const SF=[["pos","مالکیت توپ (٪)"],["xg","شانس گلزنی (xG)"],["bc","موقعیت گل بزرگ"],["sh","کل شوت‌ها"],["sot","شوت در چارچوب"],["sv","سیو دروازه‌بان"],["pa","پاس"],["co","کرنر"],["fo","خطا"],["yc","کارت زرد"],["rc","کارت قرمز"],["of","آفساید"]];
+const hm=m=>m.h?"BRI":m.o,am=m=>m.h?m.o:"BRI";
+const fmtD=i=>new Date(i).toLocaleDateString("fa-IR",{day:"numeric",month:"long"});
+const fmtT=i=>fmtD(i)+" · "+new Date(i).toLocaleTimeString("fa-IR",{hour:"2-digit",minute:"2-digit"});
+const hue=c=>{let h=0;for(const x of c)h=(h*31+x.charCodeAt(0))%360;return "hsl("+h+",55%,42%)"};
+const bdg=c=>{if(LOGOS[c]){const i=el("img","bg");i.src=LOGOS[c];i.alt="";return i}const d=el("span","bg",c);d.style.background=hue(c);return d};
+const pts=r=>r[1]*3+r[2];
+const sg=(x,y)=>Math.sign(x-y),sc=(p,g)=>p[0]===g[0]&&p[1]===g[1]?3:sg(p[0],p[1])===sg(g[0],g[1])?1:0;
+async function saveM(){try{await DB.doc("stats/matches").set({j:JSON.stringify(M)})}catch(e){}drawML()}
+async function myName(){const me=await DB.doc("members/"+ME).get();return me.exists?(me.data().name||""):null}
 
-// جدول
-function drawTb(){$("tb").replaceChildren();ST.forEach((r,i)=>{const tr=el("tr",r[0]==="BRI"?"me":"");[i+1,FA[r[0]],r[1],r[2],r[3],r[1]*3+r[2]].forEach(v=>tr.appendChild(el("td","",v)));$("tb").appendChild(tr)})}drawTb();
+function drawTb(){const tb=$("tb");tb.replaceChildren();
+  [...ST].sort((a,b)=>pts(b)-pts(a)||b[4]-a[4]).forEach((r,i)=>{const tr=el("tr",r[0]==="BRI"?"me":"");tr.dataset.c=r[0];
+    tr.appendChild(el("td","",i+1));const t=el("td"),w=el("div","tm");w.append(bdg(r[0]),el("span","",FA[r[0]]));t.appendChild(w);tr.appendChild(t);
+    [1,2,3,4].forEach(j=>{const td=el("td");if(ADM){const n=el("input");n.type="number";n.value=r[j];td.appendChild(n)}else td.textContent=r[j];tr.appendChild(td)});
+    tr.appendChild(el("td","",pts(r)));tb.appendChild(tr)});
+  $("tbadm").hidden=!ADM}
 
-// نتایج و برنامه
-const fmt=(iso)=>{const d=new Date(iso);return d.toLocaleDateString("fa-IR",{weekday:"long",day:"numeric",month:"long"})+" · "+d.toLocaleTimeString("fa-IR",{hour:"2-digit",minute:"2-digit"})};
-function drawRes(){$("res").replaceChildren();RES.forEach(([o,h,a,b])=>{const r=el("div","m");const k=a>b?"W":a<b?"L":"D";r.appendChild(el("span","chip "+k,k==="W"?"ب":k==="L"?"ن":"م"));r.appendChild(el("span","t",(h?"برایتون - ":"")+FA[o]+(h?"":" - برایتون")));r.appendChild(el("span","s",a+" - "+b));$("res").appendChild(r)})}drawRes();
-FX.forEach(([o,h,t])=>{const r=el("div","m");r.appendChild(el("span","t",h?"برایتون - "+FA[o]:FA[o]+" - برایتون"));r.appendChild(el("span","note",fmt(t)));$("fx").appendChild(r)});
+function panel(m){const p=el("div","pn"),now=Date.now(),ko=new Date(m.t).getTime();
+  const st=el("div","stt");let any=false;
+  SF.forEach(([k,l])=>{const v=m.s&&m.s[k];if(!v)return;any=true;const a=m.h?v[0]:v[1],b=m.h?v[1]:v[0];
+    const r=el("div","sr"),bar=el("div","bar"),x=el("i");x.style.width=(a/((a+b)||1)*100)+"%";bar.appendChild(x);r.append(el("b","",a),el("span","",l),el("b","",b),bar);st.appendChild(r)});
+  if(!any)st.appendChild(el("span","note","آمار این بازی هنوز ثبت نشده."));
+  p.appendChild(st);
+  // پیش‌بینی
+  const pb=el("div","blk");pb.appendChild(el("b","","پیش‌بینی نتیجه"));
+  const mine=((PRED.find(x=>x.id===ME)||{}).picks||{})[m.k];
+  if(!ME)pb.appendChild(el("div","note","برای پیش‌بینی وارد شو و عضو جامعه شو."));
+  else if(now<ko){const r=el("div","m"),a=el("input"),b=el("input"),bt=el("button","btn","ثبت"),ms=el("span","note");
+    a.type=b.type="number";a.min=b.min=0;a.max=b.max=20;if(mine){a.value=mine[0];b.value=mine[1]}
+    bt.onclick=async()=>{if(a.value===""||b.value==="")return;try{const n=await myName();if(n==null){ms.textContent="اول عضو جامعه شو.";return}await DB.doc("predictions/"+ME).set({name:n,picks:{[m.k]:[+a.value,+b.value]}},true);ms.textContent="ثبت شد!"}catch(e){ms.textContent="ثبت نشد."}};
+    r.append(el("span","","برایتون"),a,el("span","",":"),b,el("span","",FA[m.o]),bt,ms);pb.appendChild(r)}
+  else pb.appendChild(el("div","note",(mine?"پیش‌بینی تو: برایتون "+mine[0]+" - "+mine[1]+" "+FA[m.o]:"پیش‌بینی ثبت نکردی")+" (قفل شده)"+(mine&&m.g?" · "+sc(mine,m.g)+" امتیاز":"")));
+  p.appendChild(pb);
+  // امتیاز بازیکنان
+  const rb=el("div","blk");rb.appendChild(el("b","","امتیاز بازیکنان"));
+  const open=now>=ko&&now<=ko+26*36e5;
+  if(!SQ.length)rb.appendChild(el("div","note","لیست بازیکنان هنوز ثبت نشده."));
+  else{
+    if(now<ko)rb.appendChild(el("div","note","امتیازدهی با شروع بازی باز می‌شه و تا ۲۴ ساعت بعد از پایان بازی ادامه داره."));
+    else if(!open)rb.appendChild(el("div","note","امتیازدهی این بازی بسته شده."));
+    else if(!ME)rb.appendChild(el("div","note","برای امتیازدهی وارد شو."));
+    const inp={},my=(PRED.find(x=>x.id===ME)||{}).ratings;
+    SQ.forEach(([no,name])=>{const key="p"+no,rs=PRED.map(x=>x.ratings&&x.ratings[m.k]&&x.ratings[m.k][key]).filter(v=>typeof v==="number");
+      const avg=rs.length?(rs.reduce((a,b)=>a+b,0)/rs.length).toFixed(1):"–";
+      const r=el("div","m");r.append(el("span","t",no+" · "+name),el("span","note","میانگین "+avg+(rs.length?" ("+rs.length+" رأی)":"")));
+      if(open&&ME){const i=el("input");i.type="number";i.min=1;i.max=10;i.step=.5;const v=my&&my[m.k]&&my[m.k][key];if(v)i.value=v;inp[key]=i;r.appendChild(i)}
+      if(open||rs.length)rb.appendChild(r)});
+    if(open&&ME){const bt=el("button","btn","ثبت امتیازها"),ms=el("span","note");
+      bt.onclick=async()=>{const o={};Object.entries(inp).forEach(([k,i])=>{const v=+i.value;if(i.value!==""&&v>=1&&v<=10)o[k]=v});if(!Object.keys(o).length)return;
+        try{const n=await myName();if(n==null){ms.textContent="اول عضو جامعه شو.";return}await DB.doc("predictions/"+ME).set({name:n,ratings:{[m.k]:o}},true);ms.textContent="ثبت شد!"}catch(e){ms.textContent="ثبت نشد."}};
+      rb.append(bt,ms)}}
+  p.appendChild(rb);
+  // مدیر
+  if(ADM){const ab=el("div","blk");ab.appendChild(el("b","","ویرایش بازی (مدیر) · ستون اول برایتون، ستون دوم حریف"));
+    const g=el("div","m"),g0=el("input"),g1=el("input");g0.type=g1.type="number";if(m.g){g0.value=m.g[0];g1.value=m.g[1]}
+    g.append(el("span","t","گل"),g0,g1);ab.appendChild(g);
+    const ins={};SF.forEach(([k,l])=>{const r=el("div","m"),a=el("input"),b=el("input");a.type=b.type="number";a.step=b.step="any";const v=m.s&&m.s[k];if(v){a.value=v[0];b.value=v[1]}
+      if(k==="pos")a.oninput=()=>{b.value=a.value===""?"":100-a.value};ins[k]=[a,b];r.append(el("span","t",l),a,b);ab.appendChild(r)});
+    const sv=el("button","btn","ذخیره‌ی بازی"),dl=el("button","btn sm","حذف بازی");
+    sv.onclick=()=>{m.g=g0.value!==""&&g1.value!==""?[+g0.value,+g1.value]:null;m.s={};SF.forEach(([k])=>{const[a,b]=ins[k];if(a.value!==""&&b.value!=="")m.s[k]=[+a.value,+b.value]});saveM()};
+    dl.onclick=()=>{M=M.filter(x=>x!==m);OPEN=null;saveM()};
+    ab.append(sv,dl);p.appendChild(ab)}
+  return p}
 
-// شمارش معکوس
-const T0=new Date(FX[0][2]).getTime();$("when").textContent=fmt(FX[0][2]);
-function tick(){let s=Math.max(0,Math.floor((T0-Date.now())/1000));const v=[[Math.floor(s/86400),"روز"],[Math.floor(s%86400/3600),"ساعت"],[Math.floor(s%3600/60),"دقیقه"],[s%60,"ثانیه"]];$("cd").replaceChildren(...v.map(([n,l])=>{const d=el("div","",String(n).padStart(2,"0"));d.appendChild(el("span","",l));return d}))}
-tick();setInterval(tick,1000);
-const CAL=[["NEW",1,"2026-11-29T14:05:00Z"],["BOU",0,"2026-12-02T20:15:00Z"],["NFO",0,"2026-12-05T17:30:00Z"],["EVE",1,"2026-12-13T14:00:00Z"],["IPS",1,"2026-12-20T14:00:00Z"],["FUL",0,"2026-12-26T15:00:00Z"],["TOT",0,"2026-12-29T19:30:00Z"],["MUN",1,"2027-01-02T12:30:00Z"],["BOU",1,"2027-01-05T19:30:00Z"],["BRE",0,"2027-01-18T20:00:00Z"]];
-CAL.forEach(([o,h,t])=>{const r=el("div","m");r.append(el("span","t",h?"برایتون - "+FA[o]:FA[o]+" - برایتون"),el("span","note",fmt(t)));$("cal").appendChild(r)});
+function drawML(){const box=$("ml");box.replaceChildren();
+  [...M].sort((a,b)=>a.t<b.t?-1:1).forEach(m=>{
+    const c=el("div","card mt"),r=el("div","mr"),mid=el("div","mid");r.tabIndex=0;r.setAttribute("role","button");
+    const tm=(code,cls)=>{const d=el("div","tm "+cls);d.append(bdg(code),el("span","",FA[code]));return d};
+    if(m.g){mid.textContent=(m.h?m.g[0]:m.g[1])+" - "+(m.h?m.g[1]:m.g[0]);mid.classList.add("sc")}else mid.textContent=fmtT(m.t);
+    r.append(tm(hm(m),"h"),mid,tm(am(m),"a"));
+    const tg=()=>{OPEN=OPEN===m.k?null:m.k;drawML()};r.onclick=tg;r.onkeydown=e=>{if(e.key==="Enter")tg()};
+    c.appendChild(r);if(OPEN===m.k)c.appendChild(panel(m));box.appendChild(c)})}
 
-// جامعه: عضویت، اخبار، مدیریت
+function drawLb(){const box=$("lb");box.replaceChildren();const fin=M.filter(m=>m.g);
+  const rows=PRED.filter(p=>p.picks).map(p=>({n:p.name||"",s:fin.reduce((t,m)=>t+(p.picks[m.k]?sc(p.picks[m.k],m.g):0),0)})).sort((a,b)=>b.s-a.s);
+  if(!fin.length||!rows.length){box.appendChild(el("span","note","هنوز نتیجه‌ای ثبت نشده."));return}
+  rows.forEach((r,i)=>{const d=el("div","m");d.append(el("span","t",(i+1)+". "+r.n),el("span","s",r.s));box.appendChild(d)})}
+
+const POS={GK:"دروازه‌بان‌ها",DF:"مدافعان",MF:"هافبک‌ها",FW:"مهاجمان"};
+const ps=t=>String(t||"").trim().split("\n").map(l=>l.split(",").map(x=>x.trim())).filter(a=>a.length===3&&POS[a[2].toUpperCase()]).map(a=>[a[0],a[1],a[2].toUpperCase()]);
+function drawSq(){if(!SQ.length)return;const box=$("sq");box.replaceChildren();
+  Object.keys(POS).forEach(k=>{const g=SQ.filter(p=>p[2]===k);if(!g.length)return;box.appendChild(el("div","pos",POS[k]));const w=el("div","sq");
+    g.forEach(p=>{const c=el("div","pc");c.append(el("span","no",p[0]),el("b","",p[1]),el("div","note",k));w.appendChild(c)});box.appendChild(w)})}
+
+function tick(){const n=[...M].filter(m=>new Date(m.t)>Date.now()).sort((a,b)=>a.t<b.t?-1:1)[0];
+  if(!n){$("vs").textContent="بازی‌ای در پیش نیست";$("when").textContent="";$("cd").replaceChildren();$("nx").textContent="بازی‌ای در پیش نیست.";return}
+  const nm=FA[hm(n)]+" - "+FA[am(n)];$("vs").textContent=nm;$("when").textContent=fmtT(n.t);
+  const s=Math.max(0,Math.floor((new Date(n.t)-Date.now())/1000)),d=Math.floor(s/86400),h=Math.floor(s%86400/3600),mi=Math.floor(s%3600/60),se=s%60;
+  $("cd").replaceChildren(...[[d,"روز"],[h,"ساعت"],[mi,"دقیقه"],[se,"ثانیه"]].map(([x,l])=>{const e=el("div","",String(x).padStart(2,"0"));e.appendChild(el("span","",l));return e}));
+  $("nx").textContent="بازی بعدی: "+nm+" · "+d+" روز و "+String(h).padStart(2,"0")+":"+String(mi).padStart(2,"0")+":"+String(se).padStart(2,"0")}
+
+Object.keys(FA).forEach(c=>{if(c!=="BRI"){const o=el("option","",FA[c]);o.value=c;$("nop").appendChild(o)}const o2=el("option","",FA[c]);o2.value=c;$("lgsel").appendChild(o2)});
+if("IntersectionObserver" in window){const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target)}}),{threshold:.08});document.querySelectorAll("section").forEach(x=>{x.classList.add("rv");io.observe(x)})}
+drawTb();drawML();drawLb();tick();setInterval(tick,1000);
+
 (async()=>{
-  let db=null,user=null;
-  try{if(window.claude&&claude.use){[db,user]=await Promise.all([claude.use("db"),claude.use("user")])}}catch(e){}
-  const msg=$("jmsg");
-  if(!db){msg.textContent="عضویت فقط وقتی فعال می‌شه که با حساب کاربری وارد شده باشی.";$("jb").disabled=true;return}
+  let user=null;
+  try{if(window.claude&&claude.use){[DB,user]=await Promise.all([claude.use("db"),claude.use("user")])}}catch(e){}
+  const db=DB,msg=$("jmsg");
+  if(!db){msg.textContent="اتصال به دیتابیس برقرار نشد.";$("jb").disabled=true;return}
   msg.textContent="";
-  let admin=false;try{admin=!!(user&&await user.canEdit())}catch(e){}
-  if(admin)$("admin").hidden=false;
-  let myId=null;try{myId=user&&await user.id()}catch(e){}
+  try{ADM=!!(user&&await user.canEdit())}catch(e){}
+  if(ADM)$("admin").hidden=false;
+  try{ME=user&&await user.id()}catch(e){}
+  const admin=ADM,myId=ME;
+  let poll=null,votes=[];
 
   db.collection("members").orderBy("joinedAt","desc").onSnapshot(snap=>{
     const box=$("mem");box.replaceChildren();
@@ -234,29 +343,6 @@ CAL.forEach(([o,h,t])=>{const r=el("div","m");r.append(el("span","t",h?"برای
     snap.docs.forEach(d=>{const x=d.data()||{};const n=el("div","news");n.appendChild(el("b","",x.title||""));n.appendChild(el("div","",x.body||""));n.appendChild(el("span","",new Date(x.at||0).toLocaleDateString("fa-IR")));box.appendChild(n)});
   },()=>{});
 
-  const PK=CAL.slice(0,3).map(([o,h,t])=>({k:t.slice(0,10),o,h,t}));
-  const hn=m=>m.h?"برایتون":FA[m.o],an=m=>m.h?FA[m.o]:"برایتون";
-  let picks={},resMap={},preds=[],poll=null,votes=[];
-  if(admin)PK.forEach(m=>{const o=el("option","",hn(m)+" - "+an(m));o.value=m.k;$("rk").appendChild(o)});
-  function drawPr(){const box=$("pr");box.replaceChildren();
-    PK.forEach(m=>{const r=el("div","m");const a=el("input"),b=el("input");a.type=b.type="number";a.min=b.min=0;a.max=b.max=20;a.id="ph"+m.k;b.id="pa"+m.k;
-      const p=picks[m.k];if(p){a.value=p[0];b.value=p[1]}
-      a.disabled=b.disabled=Date.now()>=new Date(m.t).getTime()||!myId;
-      r.append(el("span","t",hn(m)),a,el("span","",":"),b,el("span","t",an(m)));box.appendChild(r)});
-    const s=el("button","btn","ثبت پیش‌بینی‌ها");s.onclick=savePicks;box.append(s,el("div","note"));box.lastChild.id="pmsg"}
-  async function savePicks(){const pm=$("pmsg");
-    try{const me=await db.doc("members/"+myId).get();if(!me.exists){pm.textContent="اول عضو جامعه شو.";return}
-      const o={};PK.forEach(m=>{const a=$("ph"+m.k),b=$("pa"+m.k);if(!a.disabled&&a.value!==""&&b.value!=="")o[m.k]=[+a.value,+b.value];else if(picks[m.k])o[m.k]=picks[m.k]});
-      await db.doc("predictions/"+myId).set({name:me.data().name||"",picks:o});pm.textContent="ثبت شد!"}
-    catch(e){pm.textContent="ثبت انجام نشد؛ دسترسی نوشتن لازمه."}}
-  const sg=(x,y)=>Math.sign(x-y),sc=(p,r)=>p[0]===r.h&&p[1]===r.a?3:sg(p[0],p[1])===sg(r.h,r.a)?1:0;
-  function drawLb(){const box=$("lb");box.replaceChildren();
-    const rows=preds.map(p=>({n:p.name||"",s:Object.entries(p.picks||{}).reduce((t,[k,v])=>t+(resMap[k]?sc(v,resMap[k]):0),0)})).sort((a,b)=>b.s-a.s);
-    if(!Object.keys(resMap).length||!rows.length){box.appendChild(el("span","note","هنوز نتیجه‌ای ثبت نشده."));return}
-    rows.forEach((r,i)=>box.appendChild((()=>{const d=el("div","m");d.append(el("span","t",(i+1)+". "+r.n),el("span","s",r.s));return d})()))}
-  drawPr();
-  db.collection("results").onSnapshot(s=>{resMap={};s.docs.forEach(d=>resMap[d.id]=d.data());drawLb()},()=>{});
-  db.collection("predictions").onSnapshot(s=>{preds=s.docs.map(d=>({id:d.id,...d.data()}));picks=(preds.find(p=>p.id===myId)||{}).picks||{};drawPr();drawLb()},()=>{});
   function drawPl(){const box=$("pl");if(!poll)return;box.replaceChildren(el("b","",poll.q));
     const cur=votes.filter(v=>v.pid===poll.id),mv=cur.find(v=>v.id===myId);
     poll.opts.forEach((o,i)=>{const r=el("div","m");const b=el("button","btn ghost",(mv&&mv.c===i?"✓ ":"")+o);b.onclick=async()=>{if(myId)try{await db.doc("votes/"+myId).set({pid:poll.id,c:i})}catch(e){}};r.append(b,el("span","s",cur.filter(v=>v.c===i).length));box.appendChild(r)});
@@ -267,14 +353,18 @@ CAL.forEach(([o,h,t])=>{const r=el("div","m");r.append(el("span","t",h?"برای
     if(!s.docs.length){box.appendChild(el("span","note","هنوز برنامه‌ای ثبت نشده."));return}
     s.docs.forEach(d=>{const x=d.data()||{};const n=el("div","news");n.append(el("b","",x.title||""),el("div","",x.info||""));
       if(admin){const b=el("button","btn sm","حذف");b.onclick=()=>db.doc("events/"+d.id).delete().catch(()=>{});n.appendChild(b)}box.appendChild(n)})},()=>{});
-  $("rbtn").onclick=async()=>{const h=$("rh").value,a=$("ra").value;if(h===""||a==="")return;try{await db.doc("results/"+$("rk").value).set({h:+h,a:+a});$("rh").value=$("ra").value=""}catch(e){}};
   $("pbtn").onclick=async()=>{const q=$("pq").value.trim(),o=$("po").value.split(",").map(x=>x.trim()).filter(Boolean).slice(0,6);if(!q||o.length<2)return;try{await db.doc("polls/current").set({id:Date.now(),q,opts:o});$("pq").value=$("po").value=""}catch(e){}};
   $("ebtn").onclick=async()=>{const title=$("et").value.trim();if(!title)return;try{await db.collection("events").doc("e"+Date.now()).set({title,info:$("ei").value.trim(),at:Date.now()});$("et").value=$("ei").value=""}catch(e){}};
-  const pl=t=>String(t||"").trim().split("\n").map(l=>l.split(",").map(x=>x.trim())).filter(a=>a.length===4&&FA[a[0]]).map(a=>[a[0],+a[1],+a[2],+a[3]]);
-  const toTxt=()=>{$("st").value=ST.map(r=>r.join(",")).join("\n");$("sr").value=RES.map(r=>r.join(",")).join("\n")};
-  if(admin)toTxt();
-  db.doc("stats/live").onSnapshot(s=>{if(!s.exists)return;const x=s.data()||{},a=pl(x.st),b=pl(x.rs);if(a.length>1){ST=a;drawTb()}RES=b;drawRes();if(admin){$("st").value=x.st||"";$("sr").value=x.rs||""}},()=>{});
-  $("sbtn").onclick=async()=>{if(pl($("st").value).length<2)return;try{await db.doc("stats/live").set({st:$("st").value.trim(),rs:$("sr").value.trim()})}catch(e){}};
+  db.doc("stats/table").onSnapshot(s=>{if(!s.exists)return;try{const a=JSON.parse(s.data().j);if(a.length>1)ST=a}catch(e){}drawTb()},()=>{});
+  db.doc("stats/matches").onSnapshot(s=>{if(s.exists){try{const a=JSON.parse(s.data().j);if(a.length)M=a}catch(e){}}drawML();drawLb();tick()},()=>{});
+  db.doc("stats/logos").onSnapshot(s=>{LOGOS=s.exists?s.data():{};drawTb();drawML();drawSq()},()=>{});
+  db.doc("stats/squad").onSnapshot(s=>{if(!s.exists)return;const x=s.data()||{};SQ=ps(x.t);drawSq();drawML();if(admin)$("sq_t").value=x.t||""},()=>{});
+  db.collection("predictions").onSnapshot(s=>{PRED=s.docs.map(d=>({id:d.id,...d.data()}));drawLb();const f=document.activeElement;if(!(f&&f.tagName==="INPUT"&&$("ml").contains(f)))drawML()},()=>{});
+  $("tbsave").onclick=async()=>{const o=[...$("tb").children].map(tr=>[tr.dataset.c,...[...tr.querySelectorAll("input")].map(i=>+i.value||0)]);try{await db.doc("stats/table").set({j:JSON.stringify(o)})}catch(e){}};
+  $("nadd").onclick=()=>{const d=$("ndt").value;if(!d)return;const t=new Date(d).toISOString(),k=t.slice(0,10);if(M.some(x=>x.k===k))return;M.push({k,o:$("nop").value,h:+$("nho").value,t,g:null,s:{}});saveM()};
+  $("lgsave").onclick=()=>{const f=$("lgfile").files[0];if(!f)return;const r=new FileReader();r.onload=()=>{const i=new Image();i.onload=()=>{const c=document.createElement("canvas");c.width=c.height=64;const x=c.getContext("2d"),k=Math.min(64/i.width,64/i.height);x.drawImage(i,(64-i.width*k)/2,(64-i.height*k)/2,i.width*k,i.height*k);db.doc("stats/logos").set({[$("lgsel").value]:c.toDataURL("image/png")},true).then(()=>{$("lgfile").value=""}).catch(()=>{})};i.src=r.result};r.readAsDataURL(f)};
+  $("sqbtn").onclick=async()=>{if(!ps($("sq_t").value).length)return;try{await db.doc("stats/squad").set({t:$("sq_t").value.trim()})}catch(e){}};
+  drawTb();drawML();
   $("jb").onclick=async()=>{
     const name=$("jn").value.trim();if(!name){msg.textContent="نام رو وارد کن.";return}
     if(!myId){msg.textContent="برای عضویت باید وارد حساب خودت باشی.";return}
